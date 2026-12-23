@@ -9,6 +9,7 @@ let score = 0;
 let gameActive = true;
 
 // DOM Elements
+document.addEventListener("DOMContentLoaded", () => {
 const wordDisplay = document.getElementById("wordDisplay");
 const lettersBox = document.getElementById("lettersBox");
 const userInput = document.getElementById("userInput");
@@ -17,6 +18,7 @@ const undoBtn = document.getElementById("clearBtn");
 const skipBtn = document.getElementById("skipBtn");
 const exitBtn = document.getElementById("exitBtn");
 const startBtn = document.getElementById("startBtn");
+if (!wordDisplay || !lettersBox || !userInput || !startBtn) return;
 
 // Start Game
 startBtn.addEventListener("click", () => {
@@ -146,3 +148,4 @@ function animateWord() {
 }
 
 newWord();
+});

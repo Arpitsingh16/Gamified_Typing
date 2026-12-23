@@ -3,9 +3,13 @@
 .env
 .env.*
 !.env.example
+.neon
+neon.ts
 
 /vendor
 /node_modules
+
+/database/database.sqlite
 
 /storage/logs/*
 /storage/framework/cache/*
