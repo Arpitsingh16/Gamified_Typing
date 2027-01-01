@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     const typedInput = document.getElementById('typedInput');
     const testText = document.getElementById('testText');
+    const resultForm = document.getElementById('resultForm');
+    if (!typedInput || !testText || !resultForm) return;
     const results = document.getElementById('results');
     const wpmEl = document.getElementById('wpm');
     const accEl = document.getElementById('accuracy');

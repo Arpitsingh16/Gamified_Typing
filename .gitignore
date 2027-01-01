@@ -1,8 +1,12 @@
 *.log
 .DS_Store
 .env
+.env.*
+!.env.example
 .env.backup
+.env.mysql-backup
 .env.production
+.env.local
 .phpactor.json
 .phpunit.result.cache
 /.fleet
@@ -22,3 +26,5 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+.neon
+.env.local

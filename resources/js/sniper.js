@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const scoreEl = document.getElementById("score");
     const messageEl = document.getElementById("message");
     const resultBox = document.getElementById("resultBox");
+    if (!gameArea || !startBtn || !resultBox || document.getElementById("popSound")) return;
 
     const gunshot = new Audio("/sounds/gunshot.mp3");
 
@@ -45,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function spawnWord() {
         if (!gameActive) return;
 
-        const wordText = words[Math.floor(Math.random() * words.length)];
+        const wordText = window.words[Math.floor(Math.random() * window.words.length)];
         const wordType = Math.random() > 0.5 ? "sniper" : "slice";
 
         const el = document.createElement("div");
@@ -145,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
     scoreEl.textContent = score;
 
     gunshot.currentTime = 0;
-    gunshot.play();
+    gunshot.play().catch(() => {});
 
     explodeAtWord(w.el);
 

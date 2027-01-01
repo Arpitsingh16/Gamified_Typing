@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const gameArea = document.getElementById('sentenceGameArea');
     const startBtn = document.getElementById('sentenceStartBtn');
     const typedInput = document.getElementById('sentenceTypedInput');
+    if (!gameArea || !startBtn || !typedInput) return;
     const slashSfx = document.getElementById('slashSound');
     const currentSentenceEl = document.getElementById('sentenceCurrentSentence');
     const resultsEl = document.getElementById('sentenceResults');
@@ -95,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typed === currentSentence) {
             streak++;
             slashSfx.currentTime = 0;
-            slashSfx.play();
+            slashSfx.play().catch(() => {});
 
             setTimeout(nextSentence, 500); // wait for slice animation
         }

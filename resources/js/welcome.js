@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
     const typedInput = document.getElementById("typedInput");
     const testText = document.getElementById("testText");
+    if (!typedInput || !testText || document.getElementById("resultForm")) return;
 
     const wordsList = [
         "the quick brown fox",

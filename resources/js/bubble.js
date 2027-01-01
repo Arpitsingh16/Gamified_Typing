@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const popSfx = document.getElementById("popSound");
     const results = document.getElementById('results');
     const finalWpmEl = document.getElementById('finalWpm');
+    if (!gameArea || !startBtn || !popSfx) return;
 
     let letters = [];
     let score = 0;
@@ -113,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
             obj.el.classList.add('bubble-pop'); // triggers blast animation
 
             popSfx.currentTime = 0;
-            popSfx.play();
+            popSfx.play().catch(() => {});
 
             setTimeout(() => obj.el.remove(), 300); // match duration of blast animation
 
